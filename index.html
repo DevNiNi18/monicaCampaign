@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Art of the Unexpected</title>
 <meta name="description" content="A first-person cartoon story about waiting for crypto-to-naira, and the unexpected calm of Monica.">
-<meta property="og:title" content="The Art of the Unexpected: A First-Person Story">
+<meta property="og:title" content="The Art of the Unexpected">
 <meta property="og:description" content="Still waiting? A cartoon story about crypto to naira that just arrives.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@ body{margin:0;background:var(--night);color:var(--ink);font:500 17px/1.6 'Plus J
 :root{--calm:cubic-bezier(.22,1,.36,1);--snap:cubic-bezier(.3,1.7,.5,1)}
 .beat{font-family:'Ojuju',cursive;font-weight:800;font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:6px 0 14px}
 h1,h2,.oj{font-family:'Ojuju',cursive,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
-h2{font-size:clamp(34px,5.4vw,56px)}
+h2{font-size:clamp(34px,5.4vw,56px);margin-bottom:4px}
 p{margin:0 0 14px;max-width:62ch}
 .panel p{color:inherit}
 .ch{min-height:100svh;scroll-snap-align:start;position:relative;padding:clamp(28px,4vw,56px) max(5vw,16px) 120px;display:grid;align-items:center;overflow:hidden}
@@ -32,7 +32,6 @@ p{margin:0 0 14px;max-width:62ch}
 .panel{background:var(--paper);border:3px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--ink);padding:clamp(20px,3vw,32px)}
 .scene{position:relative;border:3px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:7px 7px 0 var(--ink)}
 .scene>svg{display:block;width:100%;height:auto}
-.tag{display:inline-block;font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px;border:2px solid currentColor;margin-bottom:14px}
 .bub{position:absolute;font-family:'Ojuju',cursive;font-weight:700;font-size:clamp(15px,2.2vw,22px);line-height:1.15;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:20px;padding:8px 14px;box-shadow:4px 4px 0 var(--ink);max-width:48%}
 .bub::after{content:"";position:absolute;width:16px;height:16px;background:#fff;border:3px solid var(--ink);border-top:0;border-left:0;bottom:-10px;left:22px;transform:rotate(45deg)}
 .bub.th::after{border-radius:50%;transform:none;bottom:-18px;width:12px;height:12px;border:3px solid var(--ink)}
@@ -58,8 +57,8 @@ svg *{transform-box:fill-box;transform-origin:center}
 #cover{background:linear-gradient(112deg,var(--night) 0 49.8%,var(--sun) 50% 100%);text-align:center}
 #cover .panel{max-width:760px;margin:0 auto;padding:clamp(26px,5vw,52px)}
 #cover h1{font-size:clamp(40px,7.5vw,84px)}
-#cover h1 span{display:block;font-size:.42em;font-weight:600;margin-top:10px}
-#cover p{margin:18px auto 26px}
+#cover p{margin:16px auto 0;color:var(--teal)}
+.down{display:grid;place-items:center;width:56px;height:56px;margin:26px auto 0;padding:0;border-radius:50%;font-size:24px;animation:bob 2.6s ease-in-out infinite}
 .cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 24px;border-radius:99px;border:3px solid var(--ink);background:var(--teal);color:#fff;font:700 17px 'Plus Jakarta Sans',sans-serif;box-shadow:4px 4px 0 var(--ink);cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
 .cta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
 .cta:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
@@ -70,15 +69,14 @@ svg *{transform-box:fill-box;transform-origin:center}
 </style>
 <section class="ch" id="cover" data-name="Cover">
   <div class="panel rise">
-    <div class="tag" style="color:var(--teal)">A first-person cartoon story · for Monica</div>
-    <h1>The Art of the Unexpected<span>A First-Person Story</span></h1>
-    <p>You are me for the next four scenes. Scroll, or tap <b>Next scene</b> below. It starts on a long evening and ends somewhere I didn't expect.</p>
-    <button class="cta" data-go="1">Start the story ↓</button>
+    <h1>The Art of the Unexpected</h1>
+    <p class="beat">Every evening, the same wait. Until it wasn't.</p>
     <div class="mini" aria-hidden="true">
       <svg viewBox="-60 -70 120 130"><use href="#head"/><use href="#faceTired"/></svg>
       <span class="arrow">→</span>
       <svg viewBox="-60 -70 120 130"><use href="#head"/><use href="#faceHappy"/></svg>
     </div>
+    <button class="cta down" data-go="1" aria-label="Begin">↓</button>
   </div>
 </section>
 
@@ -124,7 +122,6 @@ svg *{transform-box:fill-box;transform-origin:center}
 <style>
 #c1{background:var(--night);color:#ecebf3}
 #c1 .panel{background:#262b3e;color:#ecebf3;border-color:#0c0d16;box-shadow:7px 7px 0 #0c0d16}
-#c1 .tag{color:var(--red)}
 #c1 .scene{border-color:#0c0d16;box-shadow:7px 7px 0 #0c0d16}
 .stat{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
 .stat div{background:#1c2030;border:2px solid #3a4160;border-radius:14px;padding:8px 14px;font-size:14px}
@@ -155,7 +152,6 @@ svg *{transform-box:fill-box;transform-origin:center}
 <section class="ch" id="c1" data-name="I'm Still Waiting...">
   <div class="wrap">
     <div class="story panel">
-      <div class="tag">Chapter 1</div>
       <h2 class="rise">I'm Still Waiting...</h2>
       <p class="rise" style="--d:.15s;margin-top:16px">9:47pm. My phone buzzes. Not the alert I want. Just the seller again: <i>"Have you sent?"</i></p>
       <p class="rise" style="--d:.3s">I sent the USDT twenty minutes ago. I keep refreshing my bank app. Nothing. The order timer keeps ticking, my tea has gone cold, and I'm arguing with a stranger about a screenshot.</p>
@@ -222,7 +218,6 @@ svg *{transform-box:fill-box;transform-origin:center}
 <!-- ============ CHAPTER 2 ============ -->
 <style>
 #c2{background:var(--sun)}
-#c2 .tag{color:var(--teal)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .chips span{font-weight:700;font-size:14px;background:#fff;border:2px solid var(--ink);border-radius:99px;padding:5px 12px}
 .cl{animation:drift linear infinite}
@@ -240,7 +235,6 @@ svg *{transform-box:fill-box;transform-origin:center}
 <section class="ch calm" id="c2" data-name="Wait... Is That It?">
   <div class="wrap flip">
     <div class="story panel">
-      <div class="tag">Chapter 2 · The twist</div>
       <h2 class="rise">Wait... Is That It?</h2>
       <p class="rise" style="--d:.15s;margin-top:16px">Next time, a friend sends me one line: <i>"Try Monica."</i></p>
       <p class="rise" style="--d:.3s">I open it and there's my own fixed wallet address. Same one every time. No order book. No stranger. No "pls confirm". I paste it, send my USDT, and put the phone down.</p>
@@ -297,7 +291,6 @@ svg *{transform-box:fill-box;transform-origin:center}
 #c3{background:var(--teal);color:#fff}
 #c3 .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
 #c3 .panel{color:var(--ink)}
-#c3 .tag{color:var(--teal)}
 .coins{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .coins button{min-height:44px;min-width:58px;padding:6px 12px;border-radius:12px;border:2px solid var(--ink);background:#fff;font:700 15px 'Plus Jakarta Sans',sans-serif;color:var(--ink);cursor:pointer}
 .coins button[aria-pressed=true]{background:var(--sun);box-shadow:3px 3px 0 var(--ink)}
@@ -338,11 +331,9 @@ svg *{transform-box:fill-box;transform-origin:center}
   <div class="wrap">
     <div>
       <div class="panel story">
-        <div class="tag">Chapter 3</div>
         <h2 class="rise">60 Seconds Later</h2>
         <p class="rise" style="--d:.15s;margin-top:16px">I haven't even finished my thought when the phone lights up. Not a chat. A credit alert. Naira, in my own bank account, within 60 seconds of confirmation.</p>
         <div class="ctl rise" style="--d:.3s">
-          <h3>Try it as me</h3>
           <div class="coins" id="coins" role="group" aria-label="Choose a coin"></div>
           <div class="amt">
             <label for="rng">Amount</label>
@@ -352,7 +343,7 @@ svg *{transform-box:fill-box;transform-origin:center}
           <div class="prev"><span>Lands in my bank</span><b>₦<span id="pv">0.00</span></b></div>
           <button class="cta run" id="run">Send to my Monica address →</button>
         </div>
-        <p class="note">Naira figures use sample rates made up for this story. Live rates are on monica.cash.</p>
+        <p class="note">Sample rates for illustration. Live rates at monica.cash.</p>
       </div>
     </div>
     <div>
@@ -389,7 +380,6 @@ svg *{transform-box:fill-box;transform-origin:center}
 <!-- ============ CHAPTER 4 ============ -->
 <style>
 #c4{background:linear-gradient(#ff8f5a,#ffc46b)}
-#c4 .tag{color:var(--coral)}
 .sway{animation:sway 8s cubic-bezier(.45,0,.55,1) infinite;transform-origin:50% 0!important}
 @keyframes sway{50%{transform:rotate(2.2deg)}}
 .breathe{animation:breathe 6s cubic-bezier(.45,0,.55,1) infinite;transform-origin:50% 100%!important}
@@ -406,13 +396,12 @@ svg *{transform-box:fill-box;transform-origin:center}
 <section class="ch calm" id="c4" data-name="The Unexpected Norm">
   <div class="wrap">
     <div class="story panel">
-      <div class="tag">Chapter 4 · Finale</div>
       <h2 class="rise">The Unexpected Norm</h2>
       <p class="beat rise" style="--d:.15s;margin-top:16px;color:var(--coral)">Send. Breathe. Done.</p>
       <p class="rise" style="--d:.25s">Now this is just how it goes.</p>
       <p class="rise" style="--d:.3s">I pay the light bill, top up airtime and data for Mum, and send rent to my landlord from the same Naira. No fee nibbling at the edges. No one asking me for a screenshot.</p>
       <p class="big4 rise" style="--d:.45s">The unexpected part isn't the speed anymore. It's that I stopped waiting.</p>
-      <a class="cta rise" style="--d:.6s;background:var(--coral);color:var(--ink)" href="https://monica.cash/" target="_blank" rel="noopener">Try it at monica.cash →</a>
+      <a class="cta rise" style="--d:.6s;background:var(--coral);color:var(--ink)" href="https://monica.cash/" target="_blank" rel="noopener">Cash out at monica.cash →</a>
     </div>
     <div class="scene" style="background:#ffb36b">
       <svg viewBox="0 0 600 420" role="img" aria-label="Me relaxing in a hammock between palm trees at sunset, breathing slowly, phone resting on my chest">
@@ -455,13 +444,12 @@ svg *{transform-box:fill-box;transform-origin:center}
       <div class="bub" id="peace" style="left:30%;top:32%;--d:1.9s;max-width:none">Ahh... peace.</div>
     </div>
   </div>
-  <p class="foot">A story entry for Monica · "The Art of the Unexpected"</p>
 </section>
 
 <!-- ============ NAV ============ -->
 <style>
 .nav{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:6px;background:#fff;border:3px solid var(--ink);border-radius:99px;padding:6px;box-shadow:4px 4px 0 var(--ink);max-width:calc(100vw - 20px)}
-.nav button{min-height:44px;min-width:44px;border:0;border-radius:99px;background:transparent;font:700 14px 'Plus Jakarta Sans',sans-serif;color:var(--ink);cursor:pointer;padding:0 14px;white-space:nowrap}
+.nav button{min-height:44px;min-width:44px;font-size:18px!important;border:0;border-radius:99px;background:transparent;font:700 14px 'Plus Jakarta Sans',sans-serif;color:var(--ink);cursor:pointer;padding:0 14px;white-space:nowrap}
 .nav button:hover{background:#f1f1f6}
 .nav button:disabled{opacity:.35;cursor:default;background:transparent}
 .nav .nx{background:var(--teal);color:#fff}.nav .nx:hover{background:#0b7a68}
@@ -471,15 +459,13 @@ svg *{transform-box:fill-box;transform-origin:center}
 .dots button[aria-current=true]::before{background:var(--coral);width:22px;border-radius:6px}
 #abeg{max-width:30%}
 @media(max-width:600px){.bub{font-size:14px;padding:6px 10px;border-radius:14px}#abeg{max-width:36%}.pill:nth-child(3){display:none}#peace{left:auto!important;right:4%;top:40%!important}}
-.lbl{font:700 15px 'Ojuju',cursive;padding:0 8px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media(max-width:700px){.lbl,.tx{display:none}.nav button{padding:0 10px}}
+@media(max-width:700px){.nav button{padding:0 10px}}
 </style>
 <nav class="nav" aria-label="Scenes">
-  <button id="prev" aria-label="Previous scene">← <span class="tx">Previous</span></button>
-  <span class="lbl" id="lbl">Cover</span>
+  <button id="prev" aria-label="Previous scene">←</button>
   <div class="dots" id="dots"></div>
-  <button id="rep" title="Replay scene animation" aria-label="Replay scene animation">↻ <span class="tx">Replay</span></button>
-  <button id="next" class="nx" aria-label="Next scene"><span class="tx">Next scene</span> →</button>
+  <button id="rep" title="Replay" aria-label="Replay scene animation">↻</button>
+  <button id="next" class="nx" aria-label="Next scene">→</button>
 </nav>
 
 <script>
@@ -505,7 +491,6 @@ addEventListener('keydown',e=>{
 function setCur(i){
   if(i===cur)return;cur=i;
   [...$('dots').children].forEach((b,j)=>b.setAttribute('aria-current',j===i));
-  $('lbl').textContent=secs[i].dataset.name;
   $('prev').disabled=i===0;$('next').disabled=i===secs.length-1;
   play(i);
 }
