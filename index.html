@@ -612,5 +612,127 @@ setupRange();$('from').textContent=label();$('pv').textContent=fmt.format(ngn())
 setCur(0);
 }
 </script>
+<!-- ============ MOTION ADD-ON (paste right before </body>) ============ -->
+<style>
+/* opening: day sweeps in over the night, faces take turns, line types itself */
+@property --split{syntax:'<percentage>';inherits:false;initial-value:50%}
+#cover{background:linear-gradient(112deg,var(--night) 0 calc(var(--split) - .2%),var(--sun) var(--split) 100%)}
+#cover.intro{animation:dawn 1.8s var(--calm) .3s backwards}
+@keyframes dawn{from{--split:100%}}
+.mini svg:first-child{animation:bob 3s ease-in-out infinite,focusA 6s ease-in-out infinite}
+.mini svg:last-child{animation:bob 3s ease-in-out -1.5s infinite,focusB 6s ease-in-out infinite}
+@keyframes focusA{0%,40%,100%{opacity:1;filter:none}50%,90%{opacity:.35;filter:grayscale(1)}}
+@keyframes focusB{0%,40%,100%{opacity:.35;filter:grayscale(1)}50%,90%{opacity:1;filter:none}}
+.tw-caret::after{content:"";display:inline-block;width:3px;height:.9em;background:currentColor;margin-left:3px;vertical-align:-.1em;animation:flick .8s steps(1) infinite}
+
+/* reading progress */
+#prog{position:fixed;top:0;left:0;right:0;height:4px;z-index:30;transform-origin:0 50%;transform:scaleX(0);background:#0f9e86;transition:background-color .6s;pointer-events:none}
+
+/* chapter 1: the refresh button that never works */
+.refresh{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:8px 16px;border-radius:12px;border:2px solid #3a4160;background:#1c2030;color:#ecebf3;font:700 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.refresh:hover{border-color:#ff4d4d}
+.refresh:active{transform:scale(.97)}
+.refresh i{font-style:normal;display:inline-block}
+.refresh.spin i{animation:spin .6s linear}
+.toast{position:absolute;left:50%;top:40%;transform:translate(-50%,-10px);background:#fff;color:var(--ink);border:3px solid #0c0d16;border-radius:16px;padding:10px 16px;box-shadow:4px 4px 0 #0c0d16;font:700 15px 'Plus Jakarta Sans',sans-serif;opacity:0;transition:opacity .2s,transform .25s var(--snap);pointer-events:none;white-space:nowrap;z-index:3}
+.toast small{display:block;color:#55586e;font-size:12px;font-weight:600}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.nudge{font:800 clamp(20px,2.6vw,26px)/1.15 'Ojuju',cursive;color:var(--sun);margin:12px 0 0;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.nudge.on{opacity:1;transform:none}
+.scene.jolt{animation:jolt .45s}
+@keyframes jolt{20%{transform:translate(-6px,3px)}40%{transform:translate(6px,-3px)}60%{transform:translate(-4px,0)}80%{transform:translate(3px,1px)}}
+
+/* the twist: a sunrise floods the screen */
+#wipe{position:fixed;inset:0;z-index:25;pointer-events:none;background:radial-gradient(circle at 50% 100%,#fff6c9 0 18%,#ffd23f 45%);clip-path:circle(0% at 50% 100%);opacity:0}
+#wipe.go{animation:sunrise 1.6s var(--calm) forwards}
+@keyframes sunrise{0%{opacity:1;clip-path:circle(0% at 50% 100%)}55%{opacity:1;clip-path:circle(150% at 50% 100%)}100%{opacity:0;clip-path:circle(150% at 50% 100%)}}
+
+/* chapter 3: a few naira notes drift up when the money lands */
+.cash-note{position:absolute;top:-14px;width:44px;height:24px;border-radius:6px;background:#2fb36b;border:2px solid var(--ink);color:#fff;font:800 13px/20px 'Ojuju',cursive;text-align:center;pointer-events:none;z-index:2;animation:noteUp 2.6s var(--calm) both}
+@keyframes noteUp{0%{opacity:0;transform:translateY(0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-80px) rotate(var(--r))}}
+
+@media (prefers-reduced-motion:reduce){#wipe,.cash-note{display:none}}
+</style>
+<div id="prog" aria-hidden="true"></div>
+<div id="wipe" aria-hidden="true"></div>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const q=s=>document.querySelector(s);
+const secs=[...document.querySelectorAll('.ch')];
+
+/* progress bar, coloured per chapter */
+const bar=q('#prog'),colors={cover:'#0f9e86',c1:'#ff4d4d',c2:'#0f9e86',c3:'#ffd23f',c4:'#191a2c'};
+let ticking=false;
+const prog=()=>{ticking=false;const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,scrollY/h)):0)+')'};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(prog)}},{passive:true});
+addEventListener('resize',prog);prog();
+
+/* opening line types itself */
+const cover=q('#cover'),beat=cover&&cover.querySelector('.beat'),full=beat?beat.textContent:'';
+let typeTok=0;
+function typeIt(){
+  if(!beat||reduce)return;
+  const t=++typeTok;
+  beat.style.minHeight=beat.offsetHeight+'px';
+  beat.setAttribute('aria-label',full);beat.textContent='';beat.classList.add('tw-caret');
+  let i=0;
+  const step=()=>{if(t!==typeTok)return;beat.textContent=full.slice(0,++i);
+    if(i<full.length)setTimeout(step,42);else setTimeout(()=>beat.classList.remove('tw-caret'),1600)};
+  setTimeout(step,900);
+}
+if(cover){cover.classList.add('intro');typeIt()}
+
+/* react to chapter changes: bar colour, sunrise at the twist, retype on replay */
+let last='cover';
+const wipe=q('#wipe');
+const onChapter=s=>{
+  const id=s.id;
+  bar.style.backgroundColor=colors[id]||'#0f9e86';
+  if(id==='c2'&&(last==='c1'||last==='c2')&&!reduce){wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go')}
+  if(id==='cover'&&last!=='cover')typeIt();
+  last=id;
+};
+const mo=new MutationObserver(ms=>{const seen=new Set();for(const m of ms){const s=m.target;if(seen.has(s))continue;seen.add(s);if(s.classList.contains('play'))onChapter(s)}});
+secs.forEach(s=>mo.observe(s,{attributes:true,attributeFilter:['class']}));
+
+/* chapter 1: refresh button + "no new transactions" */
+const stat=q('#c1 .stat'),scene1=q('#c1 .scene');
+if(stat&&scene1){
+  const btn=document.createElement('button');
+  btn.className='refresh';btn.type='button';btn.innerHTML='<i>↻</i> Refresh my bank app';
+  stat.after(btn);
+  const nudge=document.createElement('p');nudge.className='nudge';nudge.textContent='Still nothing? Keep scrolling ↓';
+  btn.after(nudge);
+  const toast=document.createElement('div');toast.className='toast';toast.setAttribute('role','status');
+  scene1.appendChild(toast);
+  scene1.addEventListener('animationend',e=>{if(e.animationName==='jolt')scene1.classList.remove('jolt')});
+  let taps=0,tt;
+  btn.addEventListener('click',()=>{
+    taps++;
+    btn.classList.remove('spin');void btn.offsetWidth;btn.classList.add('spin');
+    if(!reduce){scene1.classList.remove('jolt');void scene1.offsetWidth;scene1.classList.add('jolt')}
+    toast.innerHTML='<small>My bank app · just now</small>No new transactions';
+    toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1400);
+    try{if(navigator.vibrate)navigator.vibrate(40)}catch(e){}
+    if(taps>=3)nudge.classList.add('on');
+  });
+}
+
+/* chapter 3: naira notes when the credit alert lands */
+const alertEl=q('#alert');
+if(alertEl&&!reduce){
+  let was=false;
+  new MutationObserver(()=>{
+    const on=alertEl.classList.contains('show');
+    if(on&&!was){for(let i=0;i<7;i++){const n=document.createElement('span');n.className='cash-note';n.textContent='₦';
+      n.style.left=(4+i*10)+'%';n.style.animationDelay=(.3+i*.14)+'s';n.style.setProperty('--r',(Math.random()*40-20).toFixed(0)+'deg');
+      alertEl.appendChild(n);setTimeout(()=>n.remove(),4000)}}
+    was=on;
+  }).observe(alertEl,{attributes:true,attributeFilter:['class']});
+}
+}
+</script>
+<!-- ============ END MOTION ADD-ON ============ -->
 </body>
 </html>
